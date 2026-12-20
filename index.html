@@ -2,12 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0d0f14">
   <title>Ligmar 3D</title>
   <link rel="shortcut icon" href="TemplateData/favicon.ico">
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f14; }
-    canvas { display: block; width: 100%; height: 100%; outline: none; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f14; overscroll-behavior: none; touch-action: none; }
+    canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
     #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
                gap: 14px; font: 16px/1.4 sans-serif; color: #e8c877; }
     #bar { width: min(360px, 70vw); height: 8px; border: 1px solid #8a6d35; border-radius: 5px; overflow: hidden; }
@@ -30,6 +33,8 @@
       companyName: "DefaultCompany",
       productName: "Ligmar 3D",
       productVersion: "0.1.0",
+      // a phone draws fewer pixels: the sharpness of a 3x screen is not worth the memory
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 1.5 : 2),
     }, progress => document.querySelector("#fill").style.width = 100 * progress + "%")
       .then(() => document.querySelector("#loading").remove())
       .catch(message => document.querySelector("#loading").textContent = message);
