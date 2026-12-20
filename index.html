@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Ligmar 3D</title>
+  <link rel="shortcut icon" href="TemplateData/favicon.ico">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0f14; }
+    canvas { display: block; width: 100%; height: 100%; outline: none; }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+               gap: 14px; font: 16px/1.4 sans-serif; color: #e8c877; }
+    #bar { width: min(360px, 70vw); height: 8px; border: 1px solid #8a6d35; border-radius: 5px; overflow: hidden; }
+    #fill { width: 0; height: 100%; background: #e8c877; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading"><div>Ligmar 3D</div><div id="bar"><div id="fill"></div></div></div>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    // the right button is the game's: details of a card and turning the camera
+    canvas.addEventListener("contextmenu", e => e.preventDefault());
+    const script = document.createElement("script");
+    script.src = "Build/Web.loader.js";
+    script.onload = () => createUnityInstance(canvas, {
+      dataUrl: "Build/Web.data.unityweb",
+      frameworkUrl: "Build/Web.framework.js.unityweb",
+      codeUrl: "Build/Web.wasm.unityweb",
+      companyName: "DefaultCompany",
+      productName: "Ligmar 3D",
+      productVersion: "0.1.0",
+    }, progress => document.querySelector("#fill").style.width = 100 * progress + "%")
+      .then(() => document.querySelector("#loading").remove())
+      .catch(message => document.querySelector("#loading").textContent = message);
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
